@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Game</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#gameContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+#gameButton {
+  padding: 20px 40px;
+  font-size: 18px;
+  background: #d9e4f5;
+  border-radius: 10px;
+  border: none;
+  transition: background 0.3s;
+}
+#message {
+  margin-top: 20px;
+  font-size: 20px;
+  text-align: center;
+}
+#hohoho {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  text-align: center;
+  font-size: 28px;
+  color: goldenrod;
+  text-shadow: 0 0 8px gold;
+  display: none;
+}
+</style>
+</head>
+<body>
+<div id="gameContainer" class="fade-in">
+  <h1>Reaction Game 🎮</h1>
+  <button id="gameButton">Click to Start</button>
+  <div id="message"></div>
+  <div id="hohoho"></div>
+</div>
+<script>
+let startTime, timeout;
+const button = document.getElementById('gameButton');
+const message = document.getElementById('message');
+const hohoho = document.getElementById('hohoho');
+
+button.addEventListener('click', () => {
+  if (button.textContent === 'Click to Start') {
+    button.textContent = 'Wait for Green...';
+    button.style.background = '#d9e4f5';
+    message.textContent = '';
+    timeout = setTimeout(() => {
+      button.style.background = '#90ee90';
+      button.textContent = 'Click Now!';
+      startTime = Date.now();
+    }, Math.random() * 3000 + 1000);
+  } else if (button.textContent === 'Wait for Green...') {
+    clearTimeout(timeout);
+    message.textContent = 'Too soon! Try again.';
+    button.textContent = 'Click to Start';
+  } else if (button.textContent === 'Click Now!') {
+    const reactionTime = Date.now() - startTime;
+    message.textContent = `Your reaction time: ${reactionTime} ms`;
+    button.textContent = 'Click to Start';
+    button.style.background = '#d9e4f5';
+    if (reactionTime < 200) {
+      message.textContent += ' 🎉 You win!';
+      const ho = 'HoHoHo '.repeat(1666);
+      hohoho.textContent = ho;
+      hohoho.style.display = 'block';
+    }
+  }
+});
+
+// Floating icons background
+const icons = ['🎨','🎸','📚','🎮','🚴‍♂️','🌸'];
+for (let i = 0; i < 12; i++) {
+  const el = document.createElement('div');
+  el.className = 'icon';
+  el.textContent = icons[Math.floor(Math.random() * icons.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.top = Math.random() * 100 + 'vh';
+  el.style.animationDelay = Math.random() * 5 + 's';
+  document.body.appendChild(el);
+}
+</script>
+</body>
+</html>

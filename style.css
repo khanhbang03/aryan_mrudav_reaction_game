@@ -1,0 +1,50 @@
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom right, #fdf6f0, #f0f7f9);
+  color: #333;
+  overflow: hidden;
+  height: 100vh;
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+h1, h2 {
+  text-align: center;
+  font-weight: 400;
+}
+.footer {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+}
+button {
+  background: #a3d8f4;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 16px;
+}
+button:hover {
+  background: #89c2d9;
+}
+.icon {
+  position: absolute;
+  opacity: 0.1;
+  font-size: 40px;
+  animation: float 10s infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}

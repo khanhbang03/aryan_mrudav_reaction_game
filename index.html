@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warm Wishes for Aryan & Mrudav</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fade-in">
+  <h1>Hoping the best for Aryan Panicker and Mrudav</h1>
+  <h2>May both feel the warmest and most welcomed 🌷</h2>
+  <h2>Wishing you the most interesting hobbies imaginable ✨</h2>
+</div>
+<div class="footer fade-in">
+  <a href="reaction.html"><button>Play Reaction Game 🎮</button></a>
+</div>
+<script>
+const icons = ['🎨','🎸','📚','🎮','🚴‍♂️','🌸'];
+for (let i = 0; i < 12; i++) {
+  const el = document.createElement('div');
+  el.className = 'icon';
+  el.textContent = icons[Math.floor(Math.random() * icons.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.top = Math.random() * 100 + 'vh';
+  el.style.animationDelay = Math.random() * 5 + 's';
+  document.body.appendChild(el);
+}
+</script>
+</body>
+</html>
